@@ -98,7 +98,7 @@ def _on_remote(world, remote: Path, rel: str) -> bytes:
     """Independent check: the exact committed bytes on the remote's main
     branch (what Overleaf/GitHub actually serve), read straight from the bare
     repo so no checkout line-ending conversion can mask a difference."""
-    p = subprocess.run(["git", "show", f"main:{rel}"], cwd=str(remote), capture_output=True)
+    p = subprocess.run(["git", "--git-dir", str(remote), "show", f"main:{rel}"], cwd=str(remote), capture_output=True)
     assert p.returncode == 0, p.stderr.decode(errors="replace")
     return p.stdout
 
