@@ -113,10 +113,11 @@ def test_deploys_keep_the_scaling_policy():
     import re
     deploy = (ROOT / "ops" / "deploy.sh").read_text(encoding="utf-8")
     for flag in ("--min-replicas", "--max-replicas", "--termination-grace-period", "cooldownPeriod",
-                 '"type":"cpu"', '"type":"memory"', "concurrentRequests", "scale_policy"):
+                 '"type":"cpu"', "concurrentRequests", "scale_policy"):
         assert flag in deploy, flag
-    assert "--scale-rule-type" not in deploy        # the CLI flag would replace the three rules with one
-    assert re.search(r"^CPU_PCT=70$", deploy, re.M) and re.search(r"^MEM_PCT=80$", deploy, re.M)
+    assert "--scale-rule-type" not in deploy        # the CLI flag would replace both rules with one
+    assert '"type":"memory"' not in deploy         # it held two copies for days (December 2026)
+    assert re.search(r"^CPU_PCT=70$", deploy, re.M)
     assert re.search(r'MAX_REPLICAS="\$\{DEPLOY_MAX_REPLICAS:-5\}"', deploy)
     grace = int(re.search(r"^GRACE=(\d+)", deploy, re.M).group(1))
     drain = int(re.search(r'"--timeout-graceful-shutdown", "(\d+)"', (ROOT / "Dockerfile").read_text(encoding="utf-8")).group(1))

@@ -63,6 +63,7 @@ from .activity import ActivityTracker
 from .dunning import DunningLoop
 from . import dunning as _dunning
 from .mailer import CustomerMailer
+from .memwatch import MemoryLog
 from .health import DeepHealth
 from . import buildcache, pricing, referrals, texmemory
 from . import load
@@ -800,6 +801,7 @@ def create_hosted_server(
     )
     mcp.add_middleware(_ConnectFirstAsReply())
     mcp.add_middleware(_CountToolUse(app.activity))
+    mcp.add_middleware(MemoryLog())
     mcp.activity = app.activity     # asgi.py writes the last counts when the server shuts down
     mcp.dunning = app.dunning       # asgi.py runs the payment sweep in the background
 
