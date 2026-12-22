@@ -198,9 +198,9 @@ attrs==26.1.0 \
     #   jsonschema
     #   jsonschema-path
     #   referencing
-authlib==1.9.12 \
-    --hash=sha256:a280b16ca395aedf037c8e0137349f2302369a8f0b07b66cf184c9b10f7108e0 \
-    --hash=sha256:b963a6dec9d0412ec1566432083d2772c7b06e6fc617192043381a031386b44e
+authlib==1.10.0 \
+    --hash=sha256:6bd720624b7c8ff9ac2bf31ef88d7e957be6f2f0feccea5062a0aae713abe701 \
+    --hash=sha256:8c233b38d02c2fbae1da0c88b57f7b2333b433e25f930e06468d96f9c6570db7
     # via fastmcp-slim
 azure-core==1.41.0 \
     --hash=sha256:522b4011e8180b1a3dcd2024396a4e7fe9ac37fb8597db47163d230b5efe892d \
@@ -803,9 +803,9 @@ frozenlist==1.8.0 \
     # via
     #   aiohttp
     #   aiosignal
-griffelib==2.4.1 \
-    --hash=sha256:40c028dd2e623f464423f0e11e3c553158f1cf4f1368239a370534d73e1407ff \
-    --hash=sha256:76bc562f936ad1ce198d2cf6d0731bd5c92a7d934b69ef828ef22ee0ffdb62ce
+griffelib==2.5.0 \
+    --hash=sha256:585fde796d3766998962a7cf9b7f8c4764087b54d53d40a1100611456552c1c8 \
+    --hash=sha256:9b920dc4da5bcd5bd14b34a8bc5e757ac43f2b03e580836aaf393210fcec6375
     # via fastmcp-slim
 h11==0.16.0 \
     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \
@@ -1959,6 +1959,7 @@ typing-extensions==4.16.0 \
     #   aiohttp
     #   aiosignal
     #   anyio
+    #   authlib
     #   azure-core
     #   azure-data-tables
     #   azure-identity
