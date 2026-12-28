@@ -7,9 +7,9 @@
 # py-key-value-aio 0.5.0) made the server burn CPU (daily average under 1% before, 14 to 23%
 # after) and caused the outages of Nov 24 to 27. Keep these at the 2026-11-16 versions; lift a
 # cap only after the newer release has run a day with normal CPU (Azure CpuPercentage).
-fastmcp>=4.0.9,<4.2.1
-sse-starlette<3.7.1
-py-key-value-aio<0.5
+fastmcp>=4.2.11,<5
+sse-starlette>=5.0.0,<6
+py-key-value-aio>=0.5.0,<0.6
 python-dotenv>=1.0
 cryptography>=42          # Phase 2: encrypt stored Overleaf tokens at rest
 azure-data-tables>=12.5   # Phase 2: persistent multi-tenant store
